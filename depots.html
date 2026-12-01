@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#005947">
+<title>Depot Directory | Wenzel Haulage</title>
+<style>
+:root{--green:#005947;--green2:#00745c;--gold:#ffcc03;--ink:#172b3a;--muted:#667887;--line:#dce5eb;--bg:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+.hero{background:linear-gradient(120deg,#003f34,#006b55);color:#fff;padding:30px 20px}.wrap{max-width:1120px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:92px;height:52px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}.brand strong{font-size:20px}.brand small{display:block;color:#d7eee7;letter-spacing:2px;font-size:11px}
+h1{font-size:clamp(26px,4vw,36px);margin:25px 0 4px}.hero p{margin:0;color:#e0f1ec}
+main{max-width:1120px;margin:24px auto;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px #00594709}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.toolbar input{flex:1;min-width:220px;border:1px solid #cbd7df;border-radius:9px;padding:13px;font-size:15px}
+.btn{display:inline-block;text-decoration:none;background:var(--green2);color:#fff;padding:11px 16px;border-radius:9px;font-weight:700}.btn.alt{background:#eaf1f5;color:var(--green)}
+h2{color:var(--green);margin:0 0 14px;font-size:21px}.group-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.count{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:11px;padding:14px}.card h3{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.phone{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #edf1f3}.phone:first-of-type{border-top:0}
+.meta{font-size:11px;color:var(--muted);display:block}.number{font-weight:700;letter-spacing:.2px}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions a{font-size:12px;text-decoration:none;border-radius:7px;padding:6px 9px;font-weight:700;background:#eaf1f5;color:var(--green);white-space:nowrap}.actions a.wa{background:#e5f6eb;color:#126b38}
+.empty{display:none;background:#fff4df;border-radius:9px;padding:14px;color:#77551b}.note{color:var(--muted);font-size:12px;margin-top:14px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.panel{padding:16px}.phone{align-items:flex-start}.actions{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="brand"><img class="mark" src="wenzel-logo.svg" alt="Wenzel Haulage logo"><div><strong>WENZEL HAULAGE SDN. BHD.</strong><small>HAULAGE & LOGISTICS</small></div></div>
+<h1>Container Depot Directory</h1><p>Northport & Westport depot contacts — tap Call to dial, or WhatsApp where available.</p>
+</div></header>
+<main>
+<section class="panel">
+<div class="toolbar"><input id="search" type="search" placeholder="Search depot name or phone number…" autocomplete="off"><a class="btn alt" href="index.html">Back to Tariff Calculator</a></div>
+<div class="group-title"><h2>Northport Zone</h2><span class="count" id="north-count"></span></div>
+<div class="cards" id="north"></div>
+<div class="empty" id="north-empty">No Northport depot matches your search.</div>
+</section>
+<section class="panel">
+<div class="group-title"><h2>Westport Zone</h2><span class="count" id="west-count"></span></div>
+<div class="cards" id="west"></div>
+<div class="empty" id="west-empty">No Westport depot matches your search.</div>
+<p class="note">Phone numbers and WhatsApp availability are reproduced from the Container Depot, Northport & Westport Directory PDF supplied. WhatsApp links are shown only for numbers marked WhatsApp in that directory.</p>
+</section>
+</main>
+<script>
+const north=[
+{name:"TPHY",phones:[["012-7262775","Mobile",true]]},
+{name:"ICS DEPOT",phones:[["03-30930200","Landline",false]]},
+{name:"NEK 1",phones:[["03-31790370","Landline",false],["012-2721170","Mobile",true]]},
+{name:"CONTAINER CONNECTION (CCD)",phones:[["03-3176 6218","Landline",false]]},
+{name:"MCR1",phones:[["03-31677760","Landline",false],["012-2781625","Mobile",true]]},
+{name:"WASHERS",phones:[["03-31013095","Landline",false],["012-3469761","Mobile",true]]},
+{name:"MULTI GLOBAL DEPOT",phones:[["03-31762061","Landline",false],["011-14291993","Mobile",true]]},
+{name:"COGENT NP",phones:[["03-31767905","Landline",false],["011-14442522","Mobile",true]]},
+{name:"NORTHERN GATEWAY",phones:[["03-89663981","Landline",false],["012-3374204","Mobile",true]]},
+{name:"SMART DEPO - JMD NP",phones:[["03-31760359","Landline",false],["013-3480158","Mobile",true]]},
+{name:"SHIN YANG",phones:[["03-31769499","Landline",false],["017-3888805","Mobile",true]]},
+{name:"AGC NP",phones:[["012-9573554","Mobile",true]]},
+{name:"YI CHUN (YCODD)",phones:[["03-31622011","Landline",false],["016-2475452","Mobile",true]]},
+{name:"NORTHWEST",phones:[["012-2451122","Mobile",true]]},
+{name:"CCM1",phones:[["03-89663981","Landline",false],["012-3374204","Mobile",true]]},
+{name:"CWT",phones:[["03-31761020","Landline",false],["016-3134861","Mobile",true]]},
+{name:"KM CARGO",phones:[["03-31760703","Landline",false],["016-2273503","Mobile",true]]},
+{name:"NORTHPORT - MAIN LINE",phones:[["03-3169 8888","Landline",false]]},
+{name:"NORTHPORT - CUSTOMER SERVICE",phones:[["03-3169 8000","Landline",false]]},
+{name:"NORTHPORT - CT1 Ext 11805",phones:[["0331698605","Landline",false]]},
+{name:"NORTHPORT - CT2 Ext 21805",phones:[["0331698979","Landline",false]]}
+];
+const west=[
+{name:"EXCELLENT LINK",phones:[["03-3101 2378","Landline",false]]},
+{name:"FLEXIVAN",phones:[["03-31015215","Landline",false],["019-6168308","Mobile",true]]},
+{name:"MCR2",phones:[["03-31013000","Landline",false],["016-9563838","Mobile",true]]},
+{name:"PSSB2",phones:[["03-31012929","Landline",false],["012-6619554","Mobile",true]]},
+{name:"GREATING FORTUNE",phones:[["03-31012505","Landline",false],["012-3399617","Mobile",true]]},
+{name:"MULTITANK",phones:[["03-31013666","Landline",false],["017-2197887","Mobile",true]]},
+{name:"ICD DEPOT (CWT) – ODDY8",phones:[["03-31012166","Landline",false],["016-9388908","Mobile",true]]},
+{name:"ASIA GLOBAL CONNECTION – ODDY9",phones:[["012-3429930","Mobile",true]]},
+{name:"MED2",phones:[["03-33854269","Landline",false],["018-5702124","Mobile",true]]},
+{name:"ODDY10 MED",phones:[["03-33854269","Landline",false],["018-5702124","Mobile",true]]},
+{name:"SH COGENT WP - ODD18",phones:[["03-31014102","Landline",false],["011-5753160","Mobile",true]]},
+{name:"CONTINER CONNECTION - ODDY11",phones:[["03-38842919","Landline",false],["012-2037410","Mobile",true]]},
+{name:"JMD1 / SMART DEPOH",phones:[["03-31013427","Landline",false],["016-9093229","Mobile",true]]},
+{name:"JAMBATAN MERAH FORMOSA",phones:[["03-3101 5508","Landline",false],["3102-3838","Landline",false]]},
+{name:"DAYA / DAVIS",phones:[["03-3101 3440","Landline",false]]},
+{name:"NEK GPC – ODD 99",phones:[["03-31012655","Landline",false],["012-2534406","Mobile",true]]},
+{name:"CCM3",phones:[["03-31023361","Landline",false],["016-2337330","Mobile",true]]},
+{name:"MTT SHPPING – ODD5",phones:[["03-38500220","Landline",false]]},
+{name:"CIMC DEPOT",phones:[["03-31015086","Landline",false],["016-2910234","Mobile",true]]},
+{name:"INFINITY (LINE9)",phones:[["03-33252926","Landline",false],["011-16555432","Mobile",true]]},
+{name:"PREMIERPATH TANK SOLUTIONS (SEBELAH PSSB2)",phones:[["03-31012929","Landline",false],["012-6619554","Mobile",true]]},
+{name:"NIPPON CONCEPT",phones:[["03-31013770","Landline",false]]},
+{name:"BINAKON",phones:[["03-31763111","Landline",false],["012-3370314","Mobile",true]]},
+{name:"NORTHWEST TERMINAL",phones:[["03-31768140","Landline",false],["012-2451122","Mobile",true]]},
+{name:"ALLIED CONTAINER",phones:[["03-31013877","Landline",false],["012-4007910","Mobile",true]]},
+{name:"HLA CONTAINER",phones:[["03-31023838","Landline",false],["017-9182686","Mobile",true]]},
+{name:"MULTI GLOBAL 2",phones:[["03-31762061","Landline",false],["011-14291993","Mobile",true]]},
+{name:"INFINITY LINE 11",phones:[["03-33252926","Landline",false],["012-9461910","Mobile",true]]},
+{name:"OLL INFINITY",phones:[["012-9273004","Mobile",true]]},
+{name:"WESTPORT - MAIN LINE",phones:[["03-3169 4000","Landline",false]]},
+{name:"WESTPORT - CUSTOMER SERVICE",phones:[["03-3169 4085","Landline",false]]},
+{name:"WESTPORT - PPCC",phones:[["0192275574","Mobile",true]]},
+{name:"WESTPORT - PORTPASS",phones:[["0331694137","Landline",false]]},
+{name:"WESTPORT - GATE",phones:[["0122262125","Mobile",true]]}
+];
+function digits(s){return s.replace(/\D/g,"")}
+function renderGroup(items,target,countId,emptyId,term){
+ const list=items.filter(x=>(x.name+" "+x.phones.map(p=>p[0]).join(" ")).toLowerCase().includes(term));
+ document.getElementById(countId).textContent=list.length+" contacts";
+ document.getElementById(emptyId).style.display=list.length?"none":"block";
+ document.getElementById(target).innerHTML=list.map(x=>'<article class="card"><h3>'+x.name+'</h3>'+x.phones.map(p=>'<div class="phone"><div><span class="meta">'+p[1]+'</span><span class="number">'+p[0]+'</span></div><div class="actions"><a href="tel:'+digits(p[0])+'">Call</a>'+(p[2]?'<a class="wa" href="https://wa.me/6'+digits(p[0])+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div></div>').join("")+'</article>').join("");
+}
+function render(){const term=document.getElementById("search").value.trim().toLowerCase();renderGroup(north,"north","north-count","north-empty",term);renderGroup(west,"west","west-count","west-empty",term)}
+document.getElementById("search").addEventListener("input",render);render();
+</script>
+</body></html>
